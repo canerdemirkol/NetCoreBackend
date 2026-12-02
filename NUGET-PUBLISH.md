@@ -157,7 +157,7 @@ Keep the pack output out of git.
 
 ---
 
-## 5. Published packages (28 in total)
+## 5. Published packages (30 in total)
 
 ### Tier 1 — zero internal dependencies (can be pushed in parallel)
 
@@ -169,6 +169,7 @@ NetCoreBackend.NArchitecture.Core.Localization.Abstraction
 NetCoreBackend.NArchitecture.Core.Mailing
 NetCoreBackend.NArchitecture.Core.Translation.Abstraction
 NetCoreBackend.NArchitecture.Core.Persistence
+NetCoreBackend.NArchitecture.Core.Realtime
 ```
 
 ### Tier 2 — depends on Tier 1
@@ -185,6 +186,7 @@ NetCoreBackend.NArchitecture.Core.Localization.Resource.Yaml
 NetCoreBackend.NArchitecture.Core.Localization.Translation
 NetCoreBackend.NArchitecture.Core.Outbox
 NetCoreBackend.NArchitecture.Core.EntityChanges
+NetCoreBackend.NArchitecture.Core.Realtime.SignalR
 ```
 
 ### Tier 3 — DI extensions and adapters (depends on Tier 1+2)

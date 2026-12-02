@@ -22,8 +22,9 @@ This document describes all NuGet packages in the `NetCoreBackend.NArchitecture.
 10. [Outbox Pattern](#10-outbox-pattern)
 11. [Entity Change Log](#11-entity-change-log)
 12. [Payments (preview)](#12-payments-preview)
-13. [ElasticSearch](#13-elasticsearch)
-14. [Typical Installation Scenarios](#14-typical-installation-scenarios)
+13. [Real-time Signals](#13-real-time-signals)
+14. [ElasticSearch](#14-elasticsearch)
+15. [Typical Installation Scenarios](#15-typical-installation-scenarios)
 
 ---
 
@@ -444,7 +445,35 @@ dotnet add package NetCoreBackend.NArchitecture.Core.Payments.Simulator --prerel
 
 ---
 
-## 13. ElasticSearch
+## 13. Real-time Signals
+
+### `Core.Realtime`
+
+`IRealtimeUserNotifier.SignalUsersAsync(userIds, signal)`: tells signed-in users that something changed. A signal has a name and no
+data; clients read what changed through their normal, authorized requests. No ASP.NET Core dependency, so an application layer can send.
+
+```bash
+dotnet add package NetCoreBackend.NArchitecture.Core.Realtime
+```
+
+### `Core.Realtime.SignalR`
+
+SignalR implementation: `RealtimeHub` (server to client only, signed-in users only), `AddRealtimeSignals()` (returns the SignalR builder
+for a backplane), `MapRealtimeHub(path)` (closes a connection when its token expires) and `RealtimeAccessToken.TryReadFromQuery` for
+JwtBearer's `OnMessageReceived` (query token on the hub path only). See its README for keeping the token out of logs and the reverse
+proxy settings.
+
+```bash
+dotnet add package NetCoreBackend.NArchitecture.Core.Realtime.SignalR
+```
+
+**Transitive dependencies:**
+- `Core.Realtime`
+- `Microsoft.AspNetCore.App` (framework reference)
+
+---
+
+## 14. ElasticSearch
 
 ### `Core.ElasticSearch`
 
@@ -459,7 +488,7 @@ dotnet add package NetCoreBackend.NArchitecture.Core.ElasticSearch
 
 ---
 
-## 14. Typical Installation Scenarios
+## 15. Typical Installation Scenarios
 
 ### Minimal WebAPI (Exception + Logging + Persistence + Security + MultiTenancy)
 
@@ -574,6 +603,9 @@ Core.Translation.AmazonTranslate.DependencyInjection
 
 Core.Mailing.MailKit
   └── Core.Mailing
+
+Core.Realtime.SignalR
+  └── Core.Realtime
 
 Core.Security.DependencyInjection
   └── Core.Security

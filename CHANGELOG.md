@@ -7,6 +7,27 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [2026-12-02]
+
+### Core.Realtime 1.0.0, Core.Realtime.SignalR 1.0.0 — real-time signals (new packages)
+
+#### Added
+
+- `Core.Realtime`: `IRealtimeUserNotifier.SignalUsersAsync(userIds, signal, ct)`. A signal carries a name and no data; clients read what
+  changed through their normal requests. No ASP.NET Core dependency.
+- `Core.Realtime.SignalR`:
+  - `RealtimeHub`: `[Authorize]`, no client-callable methods (server to client only).
+  - `SignalRRealtimeUserNotifier`: sends to every connection of the named users (SignalR user id: the token's name identifier); an
+    empty list sends nothing; a failed send is the caller's to handle.
+  - `AddRealtimeSignals()`: SignalR (client messages limited to 1 KB) and the notifier; returns `ISignalRServerBuilder` for a backplane.
+  - `MapRealtimeHub(path)`: authorization required; `CloseOnAuthenticationExpiration`.
+  - `RealtimeAccessToken.TryReadFromQuery(context, hubPath, out token)`: the WebSocket's `access_token` query, only on the hub path
+    (whole segments) and only without an Authorization header.
+- Core.Test: `Realtime/` (token reader, notifier, test-server hub: 401 without sign-in, a signal reaches only the named user's
+  connections). Test-only CPM entries `Microsoft.AspNetCore.SignalR.Client` and `Microsoft.AspNetCore.TestHost` 10.0.5.
+
+---
+
 ## [2026-11-24] (2)
 
 ### Core.Payments 1.0.0-preview.8, Iyzico preview.5, PayTr preview.3, Simulator preview.7 — instalments and the daily transaction report

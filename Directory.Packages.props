@@ -21,6 +21,9 @@
 		     in libraries that need them. The legacy 2.3.0 standalone packages are deprecated
 		     and were dropped after the .NET 10 upgrade. -->
 		<PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
+		<!-- Core.Realtime.SignalR tests only: a SignalR client against a test server. -->
+		<PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.5" />
+		<PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="10.0.5" />
 		<!-- Microsoft EntityFrameworkCore -->
 		<PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.5" />
 		<PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.5" />

@@ -28,6 +28,8 @@
     <PackageReference Include="xunit" PrivateAssets="all" />
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <PackageReference Include="coverlet.collector" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" PrivateAssets="all" />
     <PackageReference Include="FluentValidation" PrivateAssets="all" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" PrivateAssets="all" />
   </ItemGroup>
@@ -53,5 +55,7 @@
     <ProjectReference Include="..\Core.Payments.PayTr\Core.Payments.PayTr.csproj" />
     <ProjectReference Include="..\Core.CrossCuttingConcerns.Exception.WebAPI\Core.CrossCuttingConcerns.Exception.WebApi.csproj" />
     <ProjectReference Include="..\Core.CrossCuttingConcerns.CorrelationId.WebApi\Core.CrossCuttingConcerns.CorrelationId.WebApi.csproj" />
+    <ProjectReference Include="..\Core.Realtime\Core.Realtime.csproj" />
+    <ProjectReference Include="..\Core.Realtime.SignalR\Core.Realtime.SignalR.csproj" />
   </ItemGroup>
 </Project>
