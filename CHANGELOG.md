@@ -7,6 +7,21 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [2026-12-04]
+
+### Core.Application 3.2.1 — cache groups shared by every tenant scope
+
+#### Fixed
+
+- `CachingBehavior` / `CacheRemovingBehavior`: the cache group key no longer carries the caller's tenant prefix. Before, a host write
+  (token without `tenant_id`) cleared only the host's group and left every tenant's cached entries stale, and a tenant's write left the
+  host's cross-tenant entries stale; with sliding expiration a hot entry could stay stale indefinitely. Now one group holds the entry
+  keys of every scope, so any write clears them all. Entry keys (`CacheKey`) keep the `t:{tenantId}:` prefix: nothing is read across
+  tenants.
+- Tests: `Core.Test/Application/CacheGroupScopeTests.cs`.
+
+---
+
 ## [2026-12-02]
 
 ### Core.Realtime 1.0.0, Core.Realtime.SignalR 1.0.0 — real-time signals (new packages)

@@ -45,7 +45,8 @@ public class CacheRemovingBehavior<TRequest, TResponse> : IPipelineBehavior<TReq
         if (request.CacheGroupKey != null)
             for (int i = 0; i < request.CacheGroupKey.Count(); i++)
             {
-                string groupKey = BuildCacheKey(request.CacheGroupKey[i]);
+                // Groups are shared by every tenant scope (see CachingBehavior), so the group key carries no tenant prefix.
+                string groupKey = request.CacheGroupKey[i];
                 byte[]? cachedGroup = await _cache.GetAsync(groupKey, cancellationToken);
                 if (cachedGroup != null)
                 {

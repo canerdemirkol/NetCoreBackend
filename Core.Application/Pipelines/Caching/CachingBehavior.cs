@@ -34,13 +34,16 @@ public class CachingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, 
         _httpContextAccessor = httpContextAccessor;
     }
 
-    // Both CacheKey and CacheGroupKey are namespaced ONLY by tenant — not by request type.
+    // CacheKey is namespaced ONLY by tenant — not by request type.
     // Reason: CacheRemovingBehavior runs on commands (e.g. CreateProductCommand) and must be
     // able to invalidate keys/groups written by queries (e.g. GetProductsQuery). If queries
     // prefixed keys with their type, commands could no longer target them.
     //
     // CONSEQUENCE for consuming apps: CacheKey strings MUST be unique across query handlers
     // (e.g. use "Products:GetAll", "Products:ById:{id}", never bare "Products").
+    //
+    // CacheGroupKey is NOT namespaced: one group holds the entry keys of every tenant scope, so a write by the host clears
+    // what tenants cached and a tenant's write clears what the host cached. Coarse, but never stale; entries stay partitioned.
     private string BuildCacheKey(string baseKey)
     {
         Guid? tenantId = _httpContextAccessor.HttpContext?.User.GetTenantId();
@@ -104,7 +107,7 @@ public class CachingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, 
 
     private async Task addCacheKeyToGroup(TRequest request, string cacheKey, TimeSpan slidingExpiration, CancellationToken cancellationToken)
     {
-        string groupKey = BuildCacheKey(request.CacheGroupKey!);
+        string groupKey = request.CacheGroupKey!;
         byte[]? cacheGroupCache = await _cache.GetAsync(key: groupKey, cancellationToken);
         HashSet<string> cacheKeysInGroup;
         if (cacheGroupCache != null)
